@@ -1,10 +1,13 @@
+
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import Assistant from "./pages/Assistant.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Students from "./pages/Students.jsx";
 import Courses from "./pages/Courses.jsx";
-import Assistant from "./pages/Assistant.jsx";
+
 
 export default function App() {
   return (

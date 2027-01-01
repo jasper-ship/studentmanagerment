@@ -22,14 +22,3 @@ Expected Course fields: id, courseName, duration, description
 If your API Gateway route names differ, edit:
 src/services/studentApi.js
 src/services/courseApi.js
-
-AI ASSISTANT ADDITION
-- Existing Dashboard, Students and Courses pages/API files are retained.
-- New page: /assistant
-- New API file: src/services/aiApi.js
-- Gateway request: POST http://localhost:8080/ai-service/ai/chat
-- After Gateway StripPrefix=1, AIService receives POST /ai/chat.
-- Request JSON: {"message":"Hello Gemini, explain student management."}
-- Expected response JSON: {"reply":"..."}
-- AIService is registered in Eureka as AIService. The frontend calls through
-  the API Gateway, not directly to port 8083/8084.

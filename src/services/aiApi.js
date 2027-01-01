@@ -1,13 +1,12 @@
 import axios from "axios";
 
-const aiApi = axios.create({
-  // Gateway: /ai-service/** -> lb://AIService, StripPrefix=1
-  // AIService controller path used in the backend example: /ai/chat
-  baseURL: "http://localhost:8080/ai-service",
-  headers: { "Content-Type": "application/json" },
-});
+const AI_API_URL = "https://aiservice-4vlv.onrender.com";
 
-export const sendAIMessage = (message) =>
-  aiApi.post("/ai/chat", { message });
+export const sendMessage = async (message) => {
+    const response = await axios.post(
+        `${AI_API_URL}/ai/chat`,
+        { message }
+    );
 
-export default aiApi;
+    return response.data;
+};
